@@ -20,6 +20,9 @@
     },
     "typecheck": {
       "dependsOn": []
+    },
+    "clean": {
+      "cache": false
     }
   }
 }

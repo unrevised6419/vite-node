@@ -7,7 +7,8 @@
     "build": "turbo run build",
     "preview": "turbo run preview",
     "start": "turbo run start",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules .turbo"
   },
   "devDependencies": {
     "turbo": "^2.9.18"
