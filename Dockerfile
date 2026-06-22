@@ -9,7 +9,7 @@ RUN pnpm install --frozen-lockfile && pnpm build
 # Runs the self-contained bundle. No node_modules, no vite.
 FROM node:24-alpine AS runtime
 WORKDIR /app
-COPY --from=build /repo/packages/server/dist/server.js ./server.js
+COPY --from=build /repo/apps/server/dist/server.js ./server.js
 ENV PORT=8080
 EXPOSE 8080
 CMD ["node", "server.js"]

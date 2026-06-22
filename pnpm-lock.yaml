@@ -12,6 +12,25 @@ importers:
         specifier: ^2.9.18
         version: 2.9.18
 
+  apps/server:
+    dependencies:
+      '@poc/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@poc/vite-plugin':
+        specifier: workspace:*
+        version: link:../../packages/plugin
+      vite:
+        specifier: ^8.0.16
+        version: 8.0.16(@types/node@24.13.2)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.13.2
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
   packages/core:
     devDependencies:
       '@types/node':
@@ -32,25 +51,6 @@ importers:
       vite:
         specifier: ^8.0.16
         version: 8.0.16(@types/node@24.13.2)
-
-  packages/server:
-    dependencies:
-      '@poc/core':
-        specifier: workspace:*
-        version: link:../core
-      '@poc/vite-plugin':
-        specifier: workspace:*
-        version: link:../plugin
-      vite:
-        specifier: ^8.0.16
-        version: 8.0.16(@types/node@24.13.2)
-    devDependencies:
-      '@types/node':
-        specifier: ^24.0.0
-        version: 24.13.2
-      typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
 
 packages:
 
