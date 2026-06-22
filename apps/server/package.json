@@ -11,13 +11,16 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist .turbo node_modules"
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {
-    "@poc/core": "workspace:*",
-    "@poc/vite-plugin": "workspace:*",
-    "vite": "^8.0.16"
+    "@poc/core": "workspace:*"
   },
   "devDependencies": {
+    "@poc/vite-plugin": "workspace:*",
     "@types/node": "^24.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vite": "^8.0.16"
   }
 }

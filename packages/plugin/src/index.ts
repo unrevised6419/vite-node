@@ -35,13 +35,13 @@ export function nodePoc(): Plugin {
 
   return {
     name: 'node-poc',
+    enforce: 'pre', // resolveId must run before Vite's own resolver
 
     config() {
       return {
         appType: 'custom', // pure backend, no HTML fallback
-        ssr: { noExternal: ['@poc/core'] }, // inline workspace source into the build
         build: {
-          ssr: 'src/server.ts', // bundle the prod entry -> dist/server.js
+          ssr: 'src/server.ts',
           outDir: 'dist',
         },
       }
@@ -49,6 +49,16 @@ export function nodePoc(): Plugin {
 
     configResolved(config) {
       resolved = config
+    },
+
+    // Keep workspace deps external in the BUILD only. Vite inlines linked
+    // source packages (ssr.external doesn't override that), so force @poc/core
+    // external via resolveId. dist/server.js then imports it at runtime from
+    // node_modules instead of bundling it. Dev/preview still transform it.
+    resolveId(id) {
+      if (resolved?.command === 'build' && id === '@poc/core') {
+        return { id, external: true }
+      }
     },
 
     // DEV (`vite`): the dev server's `ssr` environment is a
